@@ -1,21 +1,13 @@
-# WIP
 ## General Description
 
 ![image](https://github.com/user-attachments/assets/b9312730-0dc7-4168-8974-1bd498ac64ee)
 
 The Smart Relays HAT is a stackable expansion card for Raspberry Pi. It is compatible with all
-Raspberry Pi versions from Zero to 5. It offers a compact and inexpensive solution for adding up to 32
-relays to your Raspberry Pi project. In addition, the card can read 4 optically isolated, digital inputs,
-ranging from 3V to 240V AC or DC.
+Raspberry Pi versions from Zero to 5. Stackable to 8 layers, the card can add up to 32 power relays and 32 universal inputs in an extremely compact, industrial‑grade form‑factor.
 
 Pluggable connectors make the card easy to use when multiple cards are stacked up. Loads of up to 8A
 and 240V can be switched by all relays. Status LEDs show when relays are on or off and also when the
 inputs are activated.
-
-Each relay has a corresponding LED installed on the long side of the card which turns on when the relay
-is energized. A LED also shows when power is applied to the board. A pushbutton permits the user to
-issue a command to Raspberry Pi or to shut it down (a script is required for the desired application).
-Each input has also a corresponding LED which shows when a signal is present.
 
 The card has also an RS485 driver which can communicate with other industrial equipment using the
 MODBUS protocol.
@@ -27,12 +19,13 @@ the same mechanical specifications.
 
 ## Features
 
-- Four relays with with HALL effect sensors on loads
+- Four relays with integrated HALL effect sensors on loads
 - Four Analog inputs reading temperature from 10K thermistors, or
 - Four Digital inputs reading dry contact or 24V opto-isolated signals
 - Eight layer stackable to 32 relays and 32 inputs
 - Pluggable connectors (26-16AWG wires) on all inputs and relay contacts
 - Normal-Open and Normal-Close contacts on all relays
+- Hardware watchdog power cycles the Pi on software lockup
 - Command Line, Python Drivers, Node-Red Nodes, OpenPLC module, Arduino Library, HomeAssistant Integration
 
 Up to eight cards can be stacked on top of one Raspberry Pi. The Smart Relays cards share a serial
@@ -81,8 +74,7 @@ sudo make install
 
 ## Board Layout
 
-**NEED BOARD LAYOUT**
-![image](https://github.com/SequentMicrosystems/4relind-rpi/assets/63238534/04d28956-8dc8-49df-a70d-5ac37a8f1386)
+![image](https://github.com/user-attachments/assets/889c9790-ad03-458e-9293-65a3bc0fbbed)
 
 The Smart Relays card comes with appropriate mounting hardware. Up to eight cards can be
 stacked on top of one Raspberry Pi.
@@ -96,8 +88,7 @@ General Purpose Pushbutton is read by the local processor, which can be programm
 Raspberry Pi by setting low pin 37 of the Raspberry Pi GPIO connector (GPIO26). You can also read the
 status of the pushbutton from the I2C interface.
 
-The three left-most positions of the switch are used for selecting the stack level (see next
-section). The three right-most jumpers are used to control the RS485 communication.
+The three left-most positions of the switch are used for selecting the stack level (explained in the next 2 section). The three right-most switches are used to control the RS485 communication.
 
 
 ## Configuration DIP Switch
@@ -112,12 +103,12 @@ The 3 left positions of the switch are used to select the stack level of the car
 | | ![stack_level0](https://github.com/SequentMicrosystems/megaind-rpi/assets/63238534/a5b46de1-3406-42ad-970a-71fb549f056a) | ![stack_level1](https://github.com/SequentMicrosystems/megaind-rpi/assets/63238534/fa22ecaa-2fb6-4a6d-ad32-fd3c8b6d0253) | ![stack_level2](https://github.com/SequentMicrosystems/megaind-rpi/assets/63238534/66fb28d9-cd26-4c0f-802d-9e26bc0a0f69) | ![stack_level3](https://github.com/SequentMicrosystems/megaind-rpi/assets/63238534/489d24e5-fdc4-401b-922b-10f9081602ba) | ![stack_level4](https://github.com/SequentMicrosystems/megaind-rpi/assets/63238534/4c4c1556-36ac-4e5a-be01-69bce14fbc5c) | ![stack_level5](https://github.com/SequentMicrosystems/megaind-rpi/assets/63238534/6142e83b-ee67-4643-bc66-1c58df839609) | ![stack_level6](https://github.com/SequentMicrosystems/megaind-rpi/assets/63238534/ba0d8fc6-2fbe-45e5-b2d0-01886863d0a1) | ![stack_level7](https://github.com/SequentMicrosystems/megaind-rpi/assets/63238534/72aee1ff-1c3f-4166-bdf2-23af8569f498) |
 |:---------------:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | **Stack Level** | 0  | 1  | 2  | 3  | 4  | 5  | 6  | 7  |
-| **I2C Address** |0x50|0x51|0x52|0x53|0x54|0x55|0x56|0x57|
+| **I2C Address** |0x0e|0x0f|0x10|0x11|0x12|0x13|0x14|0x15|
 
 
 ## RS-485 Communication
 
-The Smart Relayscontains a standard RS485 transceiver which can be accessed both by the local processor and by Raspberry Pi.
+The Smart Relays contains a standard RS485 transceiver which can be accessed both by the local processor and by Raspberry Pi.
 The desired configuration is set using the switches.
 
 If switches are ON, Raspberry Pi can communicate with any device with an RS485 interface. In this
@@ -137,8 +128,6 @@ transition counts. For fast transitions you can read the PPS (pulse per second).
 
 Inputs can be paired (1 with 2 and 3 with 4) to read quadrature encoder devices with up to 4000 PPS.
 
-
-**PWM FREQUENCIES REQUIRED WIP**
 Inputs can also be used to read PWM signals, reading both the fill factor and the frequency. PWM
 signals up to 100Hz can be processed with resolution better than 1%. Faster signals up to 500Hz can also
 be processed with 5% precision.
@@ -153,18 +142,17 @@ or from its own pluggable connector. The on-board relays are powered by the +5V 
 - **250 mA** @ +5V (could be as high as 2A)
 
 **Smart Relays Card** current consumption:
-- **10 mA** @ +5V (all relays **OFF**)
+- **<50 mA** @ +5V (all relays **OFF**)
 - **400 mA** @ +5V (all relays **ON**)
 
-The connector which powers the card can supply up to 4A and is protected by a 3A resettable fuse. We
+The connector which powers the card can supply up to 8A and is protected by a 3A resettable fuse. We
 recommend using a 5V regulated power supply rated at 3A or higher. The Smart Relays card can
 be stacked up to eight levels. A multi-stack configuration can be powered from any of the cards.
 
 
 ## Mechanical Specifications
 
-** OUTDATED WIP**
-![image](https://github.com/SequentMicrosystems/4relind-rpi/assets/63238534/37d83ed8-97fa-4cf2-9f06-c5adf4088cae)
+![image](https://github.com/user-attachments/assets/2ab7c308-fe9b-41b6-bd3f-709eeb8ee560)
 
 The card is compatible with any card manufactured by Sequent Microsystems and can be mounted in
 any order. You may also inter-mix cards from other vendors, assuming they do not use the same I2C
