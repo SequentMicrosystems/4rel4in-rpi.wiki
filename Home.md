@@ -1,6 +1,6 @@
 ## Welcome to the **4rel4in-rpi** Wiki
 
-This repository controls two Sequent Microsystems expansion boards:
+This repository controls two Sequent Microsystems HATS:
 
 - **Four Relays Four Inputs**
 - **Smart Relays**
