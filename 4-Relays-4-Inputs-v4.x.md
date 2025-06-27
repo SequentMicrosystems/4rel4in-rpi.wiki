@@ -144,7 +144,6 @@ port. Install the jumpers if you want to drive the RS485 port from the Raspberry
 to drive the port from the local processor.
 
 ## Extended Functions Of The Inputs
-
 All inputs can be used to count transitions up to 400 Hz. For slow signals you can read the cumulative
 transition counts. For fast transitions you can read the PPS (pulse per second).
 
