@@ -196,7 +196,7 @@ sudo raspi-config
 
 ![image](https://github.com/SequentMicrosystems/megaind-rpi/assets/63238534/e6b73bcf-a14a-4588-b693-0d00064c00dd)
 
-3. Install the 4relind software from github.com:
+3. Install the 4rel4in software from github.com:
 
 ```bash
 cd
