@@ -5,9 +5,9 @@
 The Smart Relays HAT is a stackable expansion card for Raspberry Pi. It is compatible with all
 Raspberry Pi versions from Zero to 5. Stackable to 8 layers, the card can add up to 32 power relays and 32 universal inputs in an extremely compact, industrial‑grade form‑factor.
 
-Pluggable connectors make the card easy to use when multiple cards are stacked up. Loads of up to 8A
-and 240V can be switched by all relays. Status LEDs show when relays are on or off and also when the
-inputs are activated.
+Pluggable connectors make the card easy to use when multiple cards are stacked up. Loads of up to 10A
+and 240V can be switched by all relays. Status LEDs show when relays are on or off, when the
+inputs are activated and are also programmable.
 
 The card has also an RS485 driver which can communicate with other industrial equipment using the
 MODBUS protocol.
@@ -51,7 +51,7 @@ remaining 24 GPIOs available for the user.
 ![image](https://github.com/SequentMicrosystems/4relind-rpi/assets/63238534/2ff397e4-ec3f-4749-9dea-5fd505b7b804)
 
 
-## Quick Start-UP Guide
+## Quick Start-Up Guide
 
 1. Plug your Smart Relays card on top of your Raspberry Pi and power up the system.
 
@@ -71,6 +71,17 @@ sudo make install
 ```
 > The program will respond with a list of available commands.
 
+5. Quick Example:
+Turn relay 2 ON on the first Smart Relays board in the stack (stack-level 0)
+
+```bash
+# General syntax:
+# 4rel4in  <stack-level>  relwr  <relay-number>  <state>
+
+4rel4in 0 relwr 2 1
+```
+
+6. For Python usage examples and API details, use the [Python REAMDE](https://github.com/SequentMicrosystems/4rel4in-rpi/blob/main/python/README.md)
 
 ## Board Layout
 
@@ -79,16 +90,16 @@ sudo make install
 The Smart Relays card comes with appropriate mounting hardware. Up to eight cards can be
 stacked on top of one Raspberry Pi.
 
-A power LED indicated when the board is active. The LED flashes at 0.5s interval, indicating also that the
+A power LED indicates when the board is active. The LED flashes at 0.5s interval, indicating also that the
 local processor is up and running.
 
 Four LEDs indicate the status of their respective relay. A LED is lit when the corresponding relay is
-energized. Other four relays indicate the status of the inputs. LEDs are lit when inputs are high. The
+energized. Other four LEDs indicate the status of the inputs. LEDs are lit when inputs are high. The
 General Purpose Pushbutton is read by the local processor, which can be programmed to signal the
 Raspberry Pi by setting low pin 37 of the Raspberry Pi GPIO connector (GPIO26). You can also read the
 status of the pushbutton from the I2C interface.
 
-The three left-most positions of the switch are used for selecting the stack level (explained in the next 2 section). The three right-most switches are used to control the RS485 communication.
+The three left-most positions of the switch are used for selecting the stack level (explained in the next section). The three right-most switches are used to control the RS485 communication.
 
 
 ## Configuration DIP Switch
