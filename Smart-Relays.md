@@ -139,7 +139,7 @@ RS485 bus:
 
 ## Input Operating Modes
 
-Each input channel can work in **one of two hardware modes**, selected with the small three-pin jumpers next to the terminal blocks:
+Each input channel can work in **one of two hardware modes**, selected with a jumpers on 2 of the three-pins next to the terminal block:
 
 ![image](https://github.com/user-attachments/assets/942e0348-040f-4629-9a49-e24d31efc532)
 
@@ -150,7 +150,7 @@ Each input channel can work in **one of two hardware modes**, selected with the 
 
 > *(If the jumper is removed the channel is inactive.)*
 
-### Opto-coupled mode (jumper on 1-2)
+- ### Opto-coupled mode (jumper on 1-2)
 
 
 All inputs can be used to count transitions up to 4 kHz. For slow signals you can read the cumulative transition counts. For fast transitions you can read the PPS (pulse per second).
@@ -161,9 +161,9 @@ Inputs can also be used to read PWM signals, reading both the fill factor and th
 signals up to 100Hz can be processed with resolution better than 1%. Faster signals up to 500Hz can also
 be processed with 5% precision.
 
-### 10k thermistor (jumper on 2-3 + 10k NTC between the pins highlighted on the PCB)
+- ### 10k thermistor (jumper on 2-3 + 10k NTC between the terminals highlighted on the PCB)
 
-### Dry contact (jumper on 2-3 + clean switch between the pins highlighted on the PCB)
+- ### Dry contact (jumper on 2-3 + clean switch between the terminals highlighted on the PCB)
 
 
 ## Power Requirements
