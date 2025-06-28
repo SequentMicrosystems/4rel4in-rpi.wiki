@@ -57,7 +57,7 @@ us to add several new features:
 
 1. 4 Relays 4 Inputs card for Raspberry Pi
 
-![image](https://github.com/SequentMicrosystems/4relind-rpi/assets/63238534/c6790c20-173f-4174-a729-9f3eeaee868a)
+![image](https://github.com/user-attachments/assets/2c2898a0-7334-42ba-a78a-b6e95d24f44a)
 
 2. Mounting hardware
     - Four M2.5x18mm male-female brass standoffs
