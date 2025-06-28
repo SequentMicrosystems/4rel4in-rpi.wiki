@@ -147,7 +147,7 @@ be processed with 5% precision.
 ## Power Requirements
 
 The 4 Relays 4 Inputs card requires +5V power, supplied either from the Raspberry Pi expansion bus,
-or from its own pluggable connector. The on-board relays are powered by the +5V (See Schematic).
+or from its own pluggable connector. **It can also be powered by 24V from its pluggable connector**. The on-board relays are powered by the +5V (See Schematic).
 
 **Raspberry Pi** current consumption:
 - **250 mA** @ +5V (could be as high as 2A)
@@ -156,7 +156,7 @@ or from its own pluggable connector. The on-board relays are powered by the +5V 
 - **10 mA** @ +5V (all relays **OFF**)
 - **400 mA** @ +5V (all relays **ON**)
 
-The connector which powers the card can supply up to 4A and is protected by a 3A resettable fuse We
+The connector which powers the card can supply up to 4A and is protected by a 3A resettable fuse. We
 recommend using a 5V regulated power supply rated at 3A or higher. The 4 Relays 4 Inputs card can
 be stacked up to eight levels. A multi-stack configuration can be powered from any of the cards.
 
