@@ -148,8 +148,7 @@ Each input channel can work in **one of two hardware modes**, selected with the 
 | **Pins 1-2** | **Opto-coupled** | Pulse counting, quadrature encoders, PWM capture|
 | **Pins 2-3** | **10k thermistor / dry-contact** | Temperature probes, clean contact closure |
 
-*(If the jumper is removed the channel is inactive.)*
----
+> *(If the jumper is removed the channel is inactive.)*
 
 ### Opto-coupled mode (jumper on 1-2)
 
