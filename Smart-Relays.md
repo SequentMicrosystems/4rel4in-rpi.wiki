@@ -45,8 +45,13 @@ remaining 24 GPIOs available for the user.
 
 ![image](https://github.com/SequentMicrosystems/4relind-rpi/assets/63238534/8ad990ee-66dc-4284-95f6-97cfc5560caa)
 
+3. Four Jumpers
 
-3. All the required female mating connectors.
+![image](https://github.com/user-attachments/assets/aa38005e-46aa-41e2-9ae7-a078491c67f0)
+
+> The jumpers are used to select the input modes. See [Input Operating Modes](#input-operating-modes) section for more info
+
+4. All the required female mating connectors.
 
 ![image](https://github.com/SequentMicrosystems/4relind-rpi/assets/63238534/2ff397e4-ec3f-4749-9dea-5fd505b7b804)
 
@@ -99,7 +104,7 @@ General Purpose Pushbutton is read by the local processor, which can be programm
 Raspberry Pi by setting low pin 37 of the Raspberry Pi GPIO connector (GPIO26). You can also read the
 status of the pushbutton from the I2C interface.
 
-The three left-most positions of the switch are used for selecting the stack level (explained in the next section). The three right-most switches are used to control the RS485 communication.
+The three left-most positions of the SW1 switch are used for selecting the stack level (explained in the next section). The three right-most switches are used to control the RS485 communication.
 
 
 ## Configuration DIP Switch
@@ -132,16 +137,34 @@ RS485 bus:
 4rel4in 0 rs485wr 0 0 0 0 0
 ```
 
-## Extended Functions Of The Inputs
+## Input Operating Modes
 
-All inputs can be used to count transitions up to 4 kHz. For slow signals you can read the cumulative
-transition counts. For fast transitions you can read the PPS (pulse per second).
+Each input channel can work in **one of two hardware modes**, selected with the small three-pin jumpers next to the terminal blocks:
+
+![image](https://github.com/user-attachments/assets/942e0348-040f-4629-9a49-e24d31efc532)
+
+| Jumper position | Hardware mode | Typical use |
+|:------------:|:----------------:|:-----------:|
+| **Pins 1-2** | **Opto-coupled** | Pulse counting, quadrature encoders, PWM capture|
+| **Pins 2-3** | **10k thermistor / dry-contact** | Temperature probes, clean contact closure |
+
+*(If the jumper is removed the channel is inactive.)*
+---
+
+### Opto-coupled mode (jumper on 1-2)
+
+
+All inputs can be used to count transitions up to 4 kHz. For slow signals you can read the cumulative transition counts. For fast transitions you can read the PPS (pulse per second).
 
 Inputs can be paired (1 with 2 and 3 with 4) to read quadrature encoder devices with up to 4000 PPS.
 
 Inputs can also be used to read PWM signals, reading both the fill factor and the frequency. PWM
 signals up to 100Hz can be processed with resolution better than 1%. Faster signals up to 500Hz can also
 be processed with 5% precision.
+
+### 10k thermistor (jumper on 2-3 + 10k NTC between the pins highlighted on the PCB)
+
+### Dry contact (jumper on 2-3 + clean switch between the pins highlighted on the PCB)
 
 
 ## Power Requirements
