@@ -139,14 +139,14 @@ RS485 bus:
 
 ## Input Operating Modes
 
-Each input channel can work in **one of two hardware modes**, selected with a jumpers on 2 of the three-pins next to the terminal block:
+Each input channel can work in **one of two hardware modes**, selected with jumpers on 2 of the three pins next to the terminal block:
 
 ![image](https://github.com/user-attachments/assets/942e0348-040f-4629-9a49-e24d31efc532)
 
 | Jumper position | Hardware mode | Typical use |
 |:------------:|:----------------:|:-----------:|
 | **Pins 1-2** | **Opto-coupled** | Pulse counting, quadrature encoders, PWM capture|
-| **Pins 2-3** | **10k thermistor / dry-contact** | Temperature probes, clean contact closure |
+| **Pins 2-3** | **10k thermistor / dry-contact** | Temperature probes, dry contact closure |
 
 > *(If the jumper is removed the channel is inactive.)*
 
@@ -158,7 +158,7 @@ All inputs can be used to count transitions up to 4 kHz. For slow signals you ca
 Inputs can be paired (1 with 2 and 3 with 4) to read quadrature encoder devices with up to 4000 PPS.
 
 Inputs can also be used to read PWM signals, reading both the fill factor and the frequency. PWM
-signals up to 100Hz can be processed with resolution better than 1%. Faster signals up to 500Hz can also
+signals up to 100Hz can be processed with a resolution better than 1%. Faster signals up to 500Hz can also
 be processed with 5% precision.
 
 - ### 10k thermistor (jumper on 2-3 + 10k NTC between the terminals highlighted on the PCB)
@@ -178,7 +178,7 @@ or from its own pluggable connector. The on-board relays are powered by the +5V 
 - **<50 mA** @ +5V (all relays **OFF**)
 - **400 mA** @ +5V (all relays **ON**)
 
-The connector which powers the card can supply up to 8A and is protected by a 3A resettable fuse. We
+The connector, which powers the card, can supply up to 8A and is protected by a 3A resettable fuse. We
 recommend using a 5V regulated power supply rated at 3A or higher. The Smart Relays card can
 be stacked up to eight levels. A multi-stack configuration can be powered from any of the cards.
 
