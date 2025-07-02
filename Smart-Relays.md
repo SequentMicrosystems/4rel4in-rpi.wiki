@@ -1,4 +1,4 @@
-> 🚀 **Quick setup:** [Jump straight to Software Setup →](#software-setup)
+> 🚀 **Quick setup:** Plug your Smart Relays card on top of your Raspberry Pi and [jump straight to Software Setup →](#software-setup)
 
 ## General Description
 
@@ -279,6 +279,12 @@ Your relay-3 current channel is now calibrated.
 
 ---
 
-### For Python usage examples and API details, use the [Python REAMDE](https://github.com/SequentMicrosystems/4rel4in-rpi/blob/main/python/README.md)
 
-[↑ Back to top](#general-description) 
+## More Resources
+
+- ### [🐍 **Python API & examples**](https://github.com/SequentMicrosystems/4rel4in-rpi/blob/main/python/README.md)
+- ### [🔄 **Node-RED nodes**](https://github.com/SequentMicrosystems/4relind-rpi/tree/main/node-red-contrib-sm-4relind)
+- ### [🏠 **Home Assistant integration**](https://github.com/SequentMicrosystems/SM4relind-ha/)
+
+
+[↑ Back to top](#general-description)
