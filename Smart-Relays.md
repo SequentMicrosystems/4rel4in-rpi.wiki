@@ -231,7 +231,8 @@ sudo make install
 4rel4in 0 crtrmsrd 1
 ```
 
-What is RMS?
+<details>
+<summary><h4>What is RMS?</h4></summary>
 For AC or rapidly varying signals, the current is constantly swinging above
 and below zero. RMS is a kind of smart average: the device squares every
 sample (so negatives become positive), averages those squares over a full
@@ -244,8 +245,8 @@ When to use it:
 - Any AC load (motors, heaters, lamps on the mains, etc.)
 - Noisy or pulsed DC where the current isn’t steady
 
-
-You can read more about RMS on [wiki](https://en.wikipedia.org/wiki/Root_mean_square#In_common_waveforms)
+You can read more about RMS on [wiki](https://en.wikipedia.org/wiki/Root_mean_square#In_common_waveforms).
+</details>
 
 ---
 
