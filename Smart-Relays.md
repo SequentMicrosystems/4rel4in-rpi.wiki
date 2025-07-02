@@ -76,17 +76,6 @@ sudo make install
 ```
 > The program will respond with a list of available commands.
 
-5. Quick Example:
-Turn relay 2 ON on the first Smart Relays board in the stack (stack-level 0)
-
-```bash
-# General syntax:
-# 4rel4in  <stack-level>  relwr  <relay-number>  <state>
-
-4rel4in 0 relwr 2 1
-```
-
-6. For Python usage examples and API details, use the [Python REAMDE](https://github.com/SequentMicrosystems/4rel4in-rpi/blob/main/python/README.md)
 
 ## Board Layout
 
@@ -231,3 +220,68 @@ cd ~/4rel4in-rpi
 git pull
 sudo make install
 ```
+
+## Examples
+
+> **General syntax:** `4rel4in <stack-level> <command> [other-arguments]`
+
+> **Tip** - If you have only one Smart-Relays card plugged in, the *stack-level* is `0`.
+
+- ### Turn relay number 2 ON
+
+```bash
+# General syntax:
+# 4rel4in <stack-level> relwr <relay-number> <state>
+
+4rel4in 0 relwr 2 1
+```
+
+
+- ### Read instantaneous current on relay 1
+
+```bash
+# Query the live (instantaneous) current flowing through relay 1
+4rel4in 0 crtrd 1
+```
+
+- ### Read RMS current on relay 1
+
+```bash
+# Query the RMS (root-mean-square) current on relay 1
+#   – better for AC loads or noisy signals
+4rel4in 0 crtrmsrd 1
+```
+
+---
+
+- ### Two-point current calibration
+
+Calibrating stores a line (offset + gain) so readings match a trusted meter.
+
+1. **Apply your first known current** (e.g. *1.021 A*) through **relay 3**
+2. **Store that point**:
+
+   ```bash
+   4rel4in 0 crtcal 3 1.021
+   ```
+3. **Apply a second, significantly different current** (the farther apart, the more accurate),
+   e.g. *6.376 A*, and **store it**:
+
+   ```bash
+   4rel4in 0 crtcal 3 6.376
+   ```
+
+Your relay-3 current channel is now calibrated.
+-  After calibration, verify with an intermediate current to confirm linearity.
+
+
+- ### Reset calibration (if you made a mistake)
+
+```bash
+# Clear all calibration data for relay 3 and revert to factory defaults
+4rel4in 0 crtcrst 3
+```
+
+---
+
+### For Python usage examples and API details, use the [Python REAMDE](https://github.com/SequentMicrosystems/4rel4in-rpi/blob/main/python/README.md)
