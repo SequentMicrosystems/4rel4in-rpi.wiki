@@ -56,27 +56,6 @@ remaining 24 GPIOs available for the user.
 ![image](https://github.com/SequentMicrosystems/4relind-rpi/assets/63238534/2ff397e4-ec3f-4749-9dea-5fd505b7b804)
 
 
-## Quick Start-Up Guide
-
-1. Plug your Smart Relays card on top of your Raspberry Pi and power up the system.
-
-2. Enable I2C communication on Raspberry Pi using raspi-config.
-
-3. Install the Smart Relays CLI software from github.com:
-```bash
-cd
-git clone https://github.com/SequentMicrosystems/4rel4in-rpi.git
-cd 4rel4in-rpi
-sudo make install
-```
-
-4. Run the software:
-```bash
-4rel4in
-```
-> The program will respond with a list of available commands.
-
-
 ## Board Layout
 
 ![image](https://github.com/user-attachments/assets/889c9790-ad03-458e-9293-65a3bc0fbbed)
