@@ -1,4 +1,4 @@
-> 🚀 **Quick setup:** Plug your Smart Relays card on top of your Raspberry Pi and [jump straight to Software Setup →](#software-setup)
+> 🚀 For a **quick setup:** Plug your Smart Relays card on top of your Raspberry Pi and [jump straight to Software Setup →](#software-setup)
 
 ## General Description
 
