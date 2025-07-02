@@ -1,3 +1,5 @@
+> 🚀 **Quick setup:** [Jump straight to Software Setup →](#software-setup)
+
 ## General Description
 
 ![image](https://github.com/user-attachments/assets/b9312730-0dc7-4168-8974-1bd498ac64ee)
@@ -278,3 +280,5 @@ Your relay-3 current channel is now calibrated.
 ---
 
 ### For Python usage examples and API details, use the [Python REAMDE](https://github.com/SequentMicrosystems/4rel4in-rpi/blob/main/python/README.md)
+
+[↑ Back to top](#general-description) 
