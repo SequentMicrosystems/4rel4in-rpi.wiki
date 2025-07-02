@@ -236,7 +236,6 @@ sudo make install
 4rel4in 0 relwr 2 1
 ```
 
-
 - ### Read instantaneous current on relay 1
 
 ```bash
@@ -248,9 +247,24 @@ sudo make install
 
 ```bash
 # Query the RMS (root-mean-square) current on relay 1
-#   – better for AC loads or noisy signals
 4rel4in 0 crtrmsrd 1
 ```
+
+What is RMS?
+For AC or rapidly varying signals, the current is constantly swinging above
+and below zero. RMS is a kind of smart average: the device squares every
+sample (so negatives become positive), averages those squares over a full
+cycle, and then takes the square root.
+The result is the effective or “DC-equivalent” current - the number that
+tells you how much heat the load will generate and how thick your wires need
+to be.
+
+When to use it:
+- Any AC load (motors, heaters, lamps on the mains, etc.)
+- Noisy or pulsed DC where the current isn’t steady
+
+
+You can read more about RMS on [wiki](https://en.wikipedia.org/wiki/Root_mean_square#In_common_waveforms)
 
 ---
 
